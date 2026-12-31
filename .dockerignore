@@ -1,0 +1,35 @@
+# Docker / Podman build context exclusions.
+# The image downloads its own Piper voice, so local models and machine-specific
+# files are deliberately left out.
+
+.venv/
+voices/
+models/
+data/
+
+.env
+.env.*
+!.env.example
+
+docs/
+tests/
+README.md
+requirements-dev.txt
+run.sh
+
+.git/
+.gitignore
+.pytest_cache/
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.db
+*.db-shm
+*.db-wal
+*.wav
+.DS_Store

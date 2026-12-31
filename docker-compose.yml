@@ -1,0 +1,31 @@
+name: aloud-quiz
+
+services:
+  aloud:
+    build:
+      context: .
+      args:
+        # Any voice accepted by scripts/download_voice.py, e.g. en_US-lessac-high.
+        PIPER_VOICE: ${PIPER_VOICE:-en_GB-cori-high}
+    image: aloud-quiz:latest
+    ports:
+      # Host port is configurable; the container always listens on 8888.
+      - "${ALOUD_PORT:-8888}:8888"
+    environment:
+      ALOUD_DATA_DIR: /app/data
+      ALOUD_PRELOAD_TTS: "1"
+      ALOUD_SEED: "1"
+      ALOUD_CORS_ORIGINS: "*"
+    volumes:
+      - aloud-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8888/health', timeout=4).status == 200 else 1)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  aloud-data:
+    name: aloud-quiz-data

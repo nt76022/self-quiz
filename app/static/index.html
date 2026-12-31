@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17182d">
+  <meta name="description" content="Aloud is a self-quiz app where every question and every answer is read out loud by Piper, a private voice that runs on your machine.">
+  <title>Aloud — the self-quiz that speaks</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-nav="home" aria-label="Aloud — home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-word">aloud<span class="brand-dot">.</span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" data-nav="library">Quizzes</button>
+        <button type="button" data-nav="progress">Progress</button>
+        <a href="/docs" target="_blank" rel="noopener">API <span class="ext-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+
+      <div class="header-right">
+        <span class="tts-status is-checking" id="tts-status" role="status" title="Checking Piper voice…">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text" id="tts-status-text">Checking voice</span>
+        </span>
+        <button class="btn btn-ink btn-sm header-create" type="button" data-action="new-quiz">
+          <span aria-hidden="true">+</span> New quiz
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <div class="boot-screen">
+      <div class="boot-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p>Warming up your quizzes…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">aloud<span class="brand-dot">.</span></span>
+        <p>The self-quiz that speaks. Built with FastAPI, SQLite, and Piper TTS.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/docs" target="_blank" rel="noopener">API docs</a>
+        <a href="/redoc" target="_blank" rel="noopener">ReDoc</a>
+        <a href="/api/health" target="_blank" rel="noopener">Health</a>
+        <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI schema</a>
+      </div>
+      <p class="footer-note">Every word is synthesized locally. No accounts, no tracking, no audio leaves this machine.</p>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  <audio id="tts-audio" preload="auto"></audio>
+  <noscript><div class="noscript">Aloud needs JavaScript to render quizzes and play the read-aloud buttons.</div></noscript>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

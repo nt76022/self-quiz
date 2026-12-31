@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration & data
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Piper voice models (large files; fetch with scripts/download_voice.py)
+voices/*.onnx
+voices/*.onnx.json
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
